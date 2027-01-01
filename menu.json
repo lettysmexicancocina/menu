@@ -568,7 +568,10 @@
       "res"
      ],
      "es": "Res guisada con papas, con arroz y tortillas.",
-     "en": "Braised beef and potatoes, with rice and tortillas."
+     "en": "Braised beef and potatoes, with rice and tortillas.",
+     "img": "carne-guisada.webp",
+     "pic": true,
+     "wide": true
     },
     {
      "id": "quesabirrias",
