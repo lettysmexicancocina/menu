@@ -558,7 +558,10 @@
       "fav"
      ],
      "es": "Pollo bañado en mole poblano de la casa, con arroz y tres tortillas.",
-     "en": "Chicken in house-made mole poblano, with rice and three tortillas."
+     "en": "Chicken in house-made mole poblano, with rice and three tortillas.",
+     "img": "mole.webp",
+     "pic": true,
+     "wide": true
     },
     {
      "id": "carne-guisada",
@@ -582,7 +585,10 @@
       "fav"
      ],
      "es": "Tres quesadillas de birria con consomé para remojar.",
-     "en": "Three birria quesadillas with consommé for dipping."
+     "en": "Three birria quesadillas with consommé for dipping.",
+     "img": "quesabirrias.webp",
+     "pic": true,
+     "wide": true
     },
     {
      "id": "hamburguesa",
@@ -600,7 +606,9 @@
        "price": 2
       }
      ],
-     "img": "hamburguesa.webp"
+     "img": "hamburguesa.webp",
+     "pic": true,
+     "wide": true
     }
    ]
   },
@@ -1044,7 +1052,10 @@
      "name": "Café y Churros",
      "price": 15,
      "es": "",
-     "en": ""
+     "en": "",
+     "img": "churros.webp",
+     "pic": true,
+     "wide": true
     },
     {
      "id": "alma-mezcal",
