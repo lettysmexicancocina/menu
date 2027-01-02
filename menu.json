@@ -858,32 +858,32 @@
     {
      "id": "strawberry-shortcake",
      "name": "Strawberry Shortcake",
-     "confirm": true,
      "es": "Bizcocho suave con crema batida y fresas frescas.",
      "en": "Soft sponge cake with whipped cream and fresh strawberries.",
      "img": "strawberry-shortcake.webp",
      "pic": true,
-     "tall": true
+     "tall": true,
+     "price": "8.50"
     },
     {
      "id": "chocolate-ganache",
      "name": "Chocolate Ganache",
-     "confirm": true,
      "es": "Pastel de chocolate cubierto de ganache de chocolate.",
      "en": "Chocolate cake covered in rich chocolate ganache.",
      "img": "chocolate-ganache.webp",
      "pic": true,
-     "tall": true
+     "tall": true,
+     "price": "8.50"
     },
     {
      "id": "tres-leches",
      "name": "Tres Leches",
-     "confirm": true,
      "es": "Pastel bañado en tres leches, con crema batida, fresas y arándanos.",
      "en": "Sponge cake soaked in three milks, topped with whipped cream, strawberries and blueberries.",
      "img": "tres-leches.webp",
      "pic": true,
-     "tall": true
+     "tall": true,
+     "price": "8.50"
     }
    ],
    "by": {

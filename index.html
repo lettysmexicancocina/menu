@@ -333,7 +333,7 @@ function slides(c){
  const t=T[L];
  return `<div class="dz">${c.items.map(i=>`<button class="s" data-id="${esc(i.id)}">
   <span class="ph">${i.img?`<img src="img/menu/${esc(i.img)}" alt="${esc(nm(i))}" loading="lazy">`:`<small>${t.soon}</small>`}</span>
-  <span class="nm">${esc(nm(i))}</span>${i.price?`<span class="pr">$${esc(money(i.price))}</span>`:''}</button>`).join('')}</div>`;
+  <span class="nm">${esc(nm(i))}</span>${i.price?`<span class="pr">${esc(money(i.price))}</span>`:''}</button>`).join('')}</div>`;
 }
 function initSlides(){
  const el=$('#sl');if(!el)return;const dots=[...document.querySelectorAll('.sl-dots i')];
