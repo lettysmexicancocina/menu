@@ -212,6 +212,10 @@ main{max-width:1120px;margin:0 auto;padding:clamp(36px,5vw,56px) 16px 0}
 .dsrt:hover,.dsrt.cur{background:#fff;color:#1f2224}
 .dsrt svg{width:16px;height:16px}
 @media(max-width:760px){.dsrt{bottom:calc(86px + env(safe-area-inset-bottom));padding:12px 17px;font-size:11px}}
+.by{text-align:center}
+.by .sec-t{color:var(--ink2);letter-spacing:.26em}
+.by-card{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;background:#fff;padding:18px 34px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.05)}
+.by-card img{display:block;width:clamp(170px,22vw,240px);height:auto}
 .sl-w{position:relative;margin:30px 0 0}
 .sl{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 6px;padding:4px 6px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sl::-webkit-scrollbar{display:none}
@@ -330,7 +334,7 @@ function render(){
  $('#tabs').innerHTML=M.categories.map(c=>`<a href="#${esc(c.id)}" class="${c.id===cur?'on':''}">${esc(c[L])}</a>`).join('');
  const c=M.categories.find(x=>x.id===cur)||M.categories[0];
  const o=L==='es'?'en':'es';
- $('#menu').innerHTML=`${c.cover?`<section class="cover" aria-label="${esc(c.coverT?c.coverT[L]:c[L])}"><div class="cv-ph"><img class="bg" src="img/menu/${esc(c.cover)}" alt=""><img class="fg" src="img/menu/${esc(c.cover)}" alt=""></div><div class="cv-tx"><h2>${esc(c.coverT?c.coverT[L]:c[L])}</h2>${c.coverS?`<p>${esc(c.coverS[L])}</p>`:''}</div></section>`:`<p class="sec-t cap">${esc(c[o])}</p>`}${c.note?`<p class="note">${esc(c.note[L])}</p>`:''}${c.slides?slides(c):`<ul class="items">${c.items.map(row).join('')}</ul>`}`;
+ $('#menu').innerHTML=`${c.cover?`<section class="cover" aria-label="${esc(c.coverT?c.coverT[L]:c[L])}"><div class="cv-ph"><img class="bg" src="img/menu/${esc(c.cover)}" alt=""><img class="fg" src="img/menu/${esc(c.cover)}" alt=""></div><div class="cv-tx"><h2>${esc(c.coverT?c.coverT[L]:c[L])}</h2>${c.coverS?`<p>${esc(c.coverS[L])}</p>`:''}</div></section>`:c.by?`<div class="by"><p class="sec-t cap">${esc(c.by[L])}</p><span class="by-card"><img src="img/${esc(c.by.logo)}" alt="Yummy Tummy Bakery"></span></div>`:`<p class="sec-t cap">${esc(c[o])}</p>`}${c.note?`<p class="note">${esc(c.note[L])}</p>`:''}${c.slides?slides(c):`<ul class="items">${c.items.map(row).join('')}</ul>`}`;
  if(c.slides)initSlides();
  const ds=$('#dsrt');if(ds)ds.classList.toggle('cur',c.id==='postres');
  $('#hours').innerHTML=M.hours[L].map(h=>`<li>${esc(h)}</li>`).join('');
