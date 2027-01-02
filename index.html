@@ -216,29 +216,17 @@ main{max-width:1120px;margin:0 auto;padding:clamp(36px,5vw,56px) 16px 0}
 .by .sec-t{margin:0;color:var(--mute);font:400 12px/1.4 'Jost',system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
 .by-card{display:block;margin:12px auto 0}
 .by-card img{display:block;margin:0 auto;width:clamp(190px,24vw,260px);height:auto}
-.sl-w{position:relative;margin:30px 0 0}
-.sl{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 6px;padding:4px 6px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.sl::-webkit-scrollbar{display:none}
-.sl .s{flex:0 0 min(82%,430px);scroll-snap-align:center;text-align:left;display:block;background:transparent;color:inherit;overflow:hidden}
-.sl .s{padding:0;border:0}
-.sl .s .ph{display:block;position:relative;aspect-ratio:4/5;background:#1f2224;overflow:hidden}
-.sl .s .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.sl .s:hover .ph img{transform:scale(1.04)}
-.sl .s .ph.soon{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 30%,#2c3033 0,#1a1c1e 70%)}
-.sl .s .ph.soon span{font:italic 500 clamp(26px,3vw,34px)/1.2 'Playfair Display',Georgia,serif;color:rgba(255,255,255,.9);text-align:center;padding:0 24px}
-.sl .s .ph.soon small{display:block;position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.sl .s .tx{display:block;padding:20px 22px 24px;background:var(--bg);color:var(--ink)}
-.sl .s .row1{display:flex;align-items:baseline;gap:12px}
-.sl .s .nm{font:600 21px/1.25 'Playfair Display',Georgia,serif}
-.sl .s .pr{margin-left:auto;color:var(--price);font-size:19px}
-.sl .s .d{display:block;margin-top:8px;color:var(--ink2);font-size:15px}
-.sl-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
-.sl-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;transition:background .25s,border-color .25s}
-.sl-nav button:hover{background:#080b0e;border-color:#080b0e;color:#fff}
-.sl-dots{display:flex;gap:8px}
-.sl-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
-.sl-dots i.on{background:#080b0e;transform:scale(1.25)}
-@media(min-width:1000px){.sl{justify-content:center}.sl .s{flex-basis:calc((100% - 36px)/3)}.sl-nav{display:none}}
+.dz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px;max-width:860px;margin:28px auto 0}
+.dz .s{display:flex;flex-direction:column;align-self:start;padding:0;border:0;background:none;color:inherit;text-align:center;cursor:pointer}
+.dz .ph{display:block;aspect-ratio:1/1;overflow:hidden;background:#1f2224;border-radius:4px;display:grid;place-items:center}
+.dz .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.dz .ph small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px}
+.dz .s:hover .ph img,.dz .s:focus-visible .ph img{transform:scale(1.05)}
+.dz .nm{display:block;margin-top:10px;font:600 15px/1.25 'Playfair Display',Georgia,serif}
+.dz .pr{display:block;margin-top:3px;color:var(--price);font-size:14px}
+@media(min-width:760px){.dz{gap:22px}.dz .nm{font-size:19px;margin-top:14px}}
+.panel.tall{grid-template-columns:minmax(0,1fr);width:min(440px,100%);max-height:calc(100svh - 32px);overflow:auto}
+.panel.tall .ph img{min-height:0;height:auto;width:100%;aspect-ratio:4/5;max-height:58svh;object-fit:cover}
 </style>
 <style>
 .soc{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:25;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s,transform .35s}
@@ -343,10 +331,9 @@ function render(){
 }
 function slides(c){
  const t=T[L];
- return `<div class="sl-w"><div class="sl" id="sl">${c.items.map(i=>`<button class="s" data-id="${esc(i.id)}">
-  ${i.img?`<span class="ph"><img src="img/menu/${esc(i.img)}" alt="${esc(nm(i))}" loading="lazy"></span>`:`<span class="ph soon"><span>${esc(nm(i))}</span><small>${t.soon}</small></span>`}
-  <span class="tx"><span class="row1"><span class="nm">${esc(nm(i))}</span><span class="pr">${esc(money(i.price))}</span></span>${i[L]?`<span class="d">${esc(i[L])}</span>`:''}</span></button>`).join('')}</div>
-  <div class="sl-nav"><button data-sl="-1" aria-label="${t.prev}">‹</button><span class="sl-dots">${c.items.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span><button data-sl="1" aria-label="${t.next}">›</button></div></div>`;
+ return `<div class="dz">${c.items.map(i=>`<button class="s" data-id="${esc(i.id)}">
+  <span class="ph">${i.img?`<img src="img/menu/${esc(i.img)}" alt="${esc(nm(i))}" loading="lazy">`:`<small>${t.soon}</small>`}</span>
+  <span class="nm">${esc(nm(i))}</span>${i.price?`<span class="pr">$${esc(money(i.price))}</span>`:''}</button>`).join('')}</div>`;
 }
 function initSlides(){
  const el=$('#sl');if(!el)return;const dots=[...document.querySelectorAll('.sl-dots i')];
@@ -358,7 +345,7 @@ function open(id){
  const r=find(id);if(!r)return;const i=r.i,t=T[L];
  const add=(i.add||[]).map(a=>`${esc(a[L])} +${esc(money(a.price))}`).join(' · ');
  const sizes=i.sizes?`<table class="sizes"><tr><th></th><th>1</th><th>2</th><th>4</th></tr>${i.sizes.map(s=>`<tr><td>${esc(s[L])}</td>${s.p.map(p=>`<td>${esc(p)}</td>`).join('')}</tr>`).join('')}</table>`:'';
- const p=$('#panel');p.classList.toggle('nopic',!hero(i));p.classList.toggle('wide',!!i.wide);
+ const p=$('#panel');p.classList.toggle('nopic',!hero(i));p.classList.toggle('wide',!!i.wide);p.classList.toggle('tall',!!i.tall);
  p.innerHTML=`<button class="x" data-close aria-label="${t.close}">×</button>
   ${hero(i)?`<div class="ph"><img src="img/menu/${esc(pic(i))}" alt="${esc(nm(i))}"></div>`:''}
   <div class="ct"><p class="cap">${isFav(i)?t.fav:esc(r.c[L])}</p><h3 id="dlg-t">${esc(nm(i))}</h3><span class="pr">${i.price?'$'+esc(money(i.price)):''}</span>
@@ -373,7 +360,7 @@ function route(e){const h=location.hash.slice(1);if(M&&M.categories.some(c=>c.id
 document.addEventListener('click',e=>{
  const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('lettys-lang',L)}catch(x){}render();return}
  if(e.target.closest('[data-close]')){close();return}
- const b=e.target.closest('.sl .s,.it button,.hero [data-id],.xp [data-id],.band [data-id],.fx [data-id]');if(b)open(b.dataset.id);
+ const b=e.target.closest('.dz .s,.it button,.hero [data-id],.xp [data-id],.band [data-id],.fx [data-id]');if(b)open(b.dataset.id);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 (()=>{const f=document.getElementById('fab'),h=document.querySelector('.hero'),v=document.getElementById('visit');

@@ -861,7 +861,9 @@
      "confirm": true,
      "es": "Bizcocho suave con crema batida y fresas frescas.",
      "en": "Soft sponge cake with whipped cream and fresh strawberries.",
-     "img": "strawberry-shortcake.webp"
+     "img": "strawberry-shortcake.webp",
+     "pic": true,
+     "tall": true
     },
     {
      "id": "chocolate-ganache",
@@ -869,7 +871,9 @@
      "confirm": true,
      "es": "Pastel de chocolate cubierto de ganache de chocolate.",
      "en": "Chocolate cake covered in rich chocolate ganache.",
-     "img": "chocolate-ganache.webp"
+     "img": "chocolate-ganache.webp",
+     "pic": true,
+     "tall": true
     },
     {
      "id": "tres-leches",
@@ -877,7 +881,9 @@
      "confirm": true,
      "es": "Pastel bañado en tres leches, con crema batida, fresas y arándanos.",
      "en": "Sponge cake soaked in three milks, topped with whipped cream, strawberries and blueberries.",
-     "img": "tres-leches.webp"
+     "img": "tres-leches.webp",
+     "pic": true,
+     "tall": true
     }
    ],
    "by": {
